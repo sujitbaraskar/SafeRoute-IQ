@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8e12d64f1ebbae8b641ffc8da4bfc610 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <h3 align='center'>SafeRoute IQ — Road deaths 2025 &amp; NH blackspots by state (official MoRTH data; bubbles at state centroids, not accident locations)</h3>
+    
+            <div class="folium-map" id="map_8e12d64f1ebbae8b641ffc8da4bfc610" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8e12d64f1ebbae8b641ffc8da4bfc610 = L.map(
+                "map_8e12d64f1ebbae8b641ffc8da4bfc610",
+                {
+                    center: [22.5, 79.5],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_515107518b40d49ff087742049f8675f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_515107518b40d49ff087742049f8675f.addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+            var circle_marker_4f8b7957f96e9740b60755e0a97af08f = L.circleMarker(
+                [26.85, 80.91],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 32.489897134119005, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_1f0170707764fb3a54336ad3da31acc0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8994a4216da110f2d65520f7039d09fb = $(`<div id="html_8994a4216da110f2d65520f7039d09fb" style="width: 100.0%; height: 100.0%;"><b>Uttar Pradesh</b><br>Deaths 2025: 27,205<br>Deaths 2024: 24,118<br>Accidents 2024: 46,052<br>Severity 2024: 52.4 deaths/100 accidents<br>NH blackspots: 981<br>Black-spot corridors 2023-2025: 671</div>`)[0];
+                popup_1f0170707764fb3a54336ad3da31acc0.setContent(html_8994a4216da110f2d65520f7039d09fb);
+            
+        
+
+        circle_marker_4f8b7957f96e9740b60755e0a97af08f.bindPopup(popup_1f0170707764fb3a54336ad3da31acc0)
+        ;
+
+        
+    
+    
+            circle_marker_4f8b7957f96e9740b60755e0a97af08f.bindTooltip(
+                `<div>
+                     Uttar Pradesh: 27,205 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76f1b2ffc79d9f280edab0a29647e118 = L.circleMarker(
+                [11.13, 78.66],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 27.670955476605354, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_b795c29ce53ca82f13ac751ea4952e52 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5c44d0050747732f4a3fb266982d07cc = $(`<div id="html_5c44d0050747732f4a3fb266982d07cc" style="width: 100.0%; height: 100.0%;"><b>Tamil Nadu</b><br>Deaths 2025: 18,503<br>Deaths 2024: 18,449<br>Accidents 2024: 67,526<br>Severity 2024: 27.3 deaths/100 accidents<br>NH blackspots: 1011<br>Black-spot corridors 2023-2025: 958</div>`)[0];
+                popup_b795c29ce53ca82f13ac751ea4952e52.setContent(html_5c44d0050747732f4a3fb266982d07cc);
+            
+        
+
+        circle_marker_76f1b2ffc79d9f280edab0a29647e118.bindPopup(popup_b795c29ce53ca82f13ac751ea4952e52)
+        ;
+
+        
+    
+    
+            circle_marker_76f1b2ffc79d9f280edab0a29647e118.bindTooltip(
+                `<div>
+                     Tamil Nadu: 18,503 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dd9e4fee6aaa320452d94f37dc9c990a = L.circleMarker(
+                [19.75, 75.71],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.101606047355205, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_9a2e034af4c2100256b6d378ce936512 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8c9d5bd813ddb359a7232b1162dd7f7f = $(`<div id="html_8c9d5bd813ddb359a7232b1162dd7f7f" style="width: 100.0%; height: 100.0%;"><b>Maharashtra</b><br>Deaths 2025: 16,030<br>Deaths 2024: 15,715<br>Accidents 2024: 36,118<br>Severity 2024: 43.5 deaths/100 accidents<br>NH blackspots: 642<br>Black-spot corridors 2023-2025: 477</div>`)[0];
+                popup_9a2e034af4c2100256b6d378ce936512.setContent(html_8c9d5bd813ddb359a7232b1162dd7f7f);
+            
+        
+
+        circle_marker_dd9e4fee6aaa320452d94f37dc9c990a.bindPopup(popup_9a2e034af4c2100256b6d378ce936512)
+        ;
+
+        
+    
+    
+            circle_marker_dd9e4fee6aaa320452d94f37dc9c990a.bindTooltip(
+                `<div>
+                     Maharashtra: 16,030 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e15fc4b9f1ca8fddb871619d8526c50 = L.circleMarker(
+                [22.97, 78.66],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26.066033745766614, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_c3d74fa5a3159b601020f2c3b2eb3484 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d61a9f49bd8abce4ec5e92b26b7f4f7c = $(`<div id="html_d61a9f49bd8abce4ec5e92b26b7f4f7c" style="width: 100.0%; height: 100.0%;"><b>Madhya Pradesh</b><br>Deaths 2025: 15,976<br>Deaths 2024: 14,791<br>Accidents 2024: 56,669<br>Severity 2024: 26.1 deaths/100 accidents<br>NH blackspots: 674<br>Black-spot corridors 2023-2025: 298</div>`)[0];
+                popup_c3d74fa5a3159b601020f2c3b2eb3484.setContent(html_d61a9f49bd8abce4ec5e92b26b7f4f7c);
+            
+        
+
+        circle_marker_6e15fc4b9f1ca8fddb871619d8526c50.bindPopup(popup_c3d74fa5a3159b601020f2c3b2eb3484)
+        ;
+
+        
+    
+    
+            circle_marker_6e15fc4b9f1ca8fddb871619d8526c50.bindTooltip(
+                `<div>
+                     Madhya Pradesh: 15,976 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f36729f77c8201b9eea50fb580897fb3 = L.circleMarker(
+                [15.32, 75.71],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.516509150245117, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_58a73d429d4bac3010903593c1e72838 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_49eef9737c3847ebb6198d1707f4538b = $(`<div id="html_49eef9737c3847ebb6198d1707f4538b" style="width: 100.0%; height: 100.0%;"><b>Karnataka</b><br>Deaths 2025: 12,343<br>Deaths 2024: 12,390<br>Accidents 2024: 43,062<br>Severity 2024: 28.8 deaths/100 accidents<br>NH blackspots: 1217<br>Black-spot corridors 2023-2025: 607</div>`)[0];
+                popup_58a73d429d4bac3010903593c1e72838.setContent(html_49eef9737c3847ebb6198d1707f4538b);
+            
+        
+
+        circle_marker_f36729f77c8201b9eea50fb580897fb3.bindPopup(popup_58a73d429d4bac3010903593c1e72838)
+        ;
+
+        
+    
+    
+            circle_marker_f36729f77c8201b9eea50fb580897fb3.bindTooltip(
+                `<div>
+                     Karnataka: 12,343 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_086608751918ddce063b107aaed82e19 = L.circleMarker(
+                [27.02, 74.22],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.309833423600555, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_5dbb1de5944d0610142d1a51252146ac = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bc50821224f96d69da037b6fda792a38 = $(`<div id="html_bc50821224f96d69da037b6fda792a38" style="width: 100.0%; height: 100.0%;"><b>Rajasthan</b><br>Deaths 2025: 12,069<br>Deaths 2024: 11,790<br>Accidents 2024: 24,838<br>Severity 2024: 47.5 deaths/100 accidents<br>NH blackspots: 954<br>Black-spot corridors 2023-2025: 352</div>`)[0];
+                popup_5dbb1de5944d0610142d1a51252146ac.setContent(html_bc50821224f96d69da037b6fda792a38);
+            
+        
+
+        circle_marker_086608751918ddce063b107aaed82e19.bindPopup(popup_5dbb1de5944d0610142d1a51252146ac)
+        ;
+
+        
+    
+    
+            circle_marker_086608751918ddce063b107aaed82e19.bindTooltip(
+                `<div>
+                     Rajasthan: 12,069 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cba2b2626bfe0a6cad9c42072784cd03 = L.circleMarker(
+                [25.1, 85.31],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.955005816048022, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_b5e85892960bbd0ce0211eb3fb3462f1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8e716599b4d7af4ee0f08e0a49be5b52 = $(`<div id="html_8e716599b4d7af4ee0f08e0a49be5b52" style="width: 100.0%; height: 100.0%;"><b>Bihar</b><br>Deaths 2025: 10,349<br>Deaths 2024: 9,347<br>Accidents 2024: 11,610<br>Severity 2024: 80.5 deaths/100 accidents<br>NH blackspots: 355<br>Black-spot corridors 2023-2025: 174</div>`)[0];
+                popup_b5e85892960bbd0ce0211eb3fb3462f1.setContent(html_8e716599b4d7af4ee0f08e0a49be5b52);
+            
+        
+
+        circle_marker_cba2b2626bfe0a6cad9c42072784cd03.bindPopup(popup_b5e85892960bbd0ce0211eb3fb3462f1)
+        ;
+
+        
+    
+    
+            circle_marker_cba2b2626bfe0a6cad9c42072784cd03.bindTooltip(
+                `<div>
+                     Bihar: 10,349 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b17e2b00865cf1e9508628e659f0cb9 = L.circleMarker(
+                [15.91, 79.74],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20.477582354991867, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_675faf60c1cb68fa7226f36c1751985e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d3023ebba6d83e46fef09f3960a103f8 = $(`<div id="html_d3023ebba6d83e46fef09f3960a103f8" style="width: 100.0%; height: 100.0%;"><b>Andhra Pradesh</b><br>Deaths 2025: 8,624<br>Deaths 2024: 8,346<br>Accidents 2024: 19,557<br>Severity 2024: 42.7 deaths/100 accidents<br>NH blackspots: 1202<br>Black-spot corridors 2023-2025: 384</div>`)[0];
+                popup_675faf60c1cb68fa7226f36c1751985e.setContent(html_d3023ebba6d83e46fef09f3960a103f8);
+            
+        
+
+        circle_marker_3b17e2b00865cf1e9508628e659f0cb9.bindPopup(popup_675faf60c1cb68fa7226f36c1751985e)
+        ;
+
+        
+    
+    
+            circle_marker_3b17e2b00865cf1e9508628e659f0cb9.bindTooltip(
+                `<div>
+                     Andhra Pradesh: 8,624 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2076ceb0e4e4f55458272c8641c89287 = L.circleMarker(
+                [22.26, 71.19],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.984250991550354, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_48ab063344d0f30883dd64dbe745473d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_50458b51d51d9f9ad57114813e6d9e3b = $(`<div id="html_50458b51d51d9f9ad57114813e6d9e3b" style="width: 100.0%; height: 100.0%;"><b>Gujarat</b><br>Deaths 2025: 8,083<br>Deaths 2024: 7,717<br>Accidents 2024: 15,588<br>Severity 2024: 49.5 deaths/100 accidents<br>NH blackspots: 373<br>Black-spot corridors 2023-2025: 182</div>`)[0];
+                popup_48ab063344d0f30883dd64dbe745473d.setContent(html_50458b51d51d9f9ad57114813e6d9e3b);
+            
+        
+
+        circle_marker_2076ceb0e4e4f55458272c8641c89287.bindPopup(popup_48ab063344d0f30883dd64dbe745473d)
+        ;
+
+        
+    
+    
+            circle_marker_2076ceb0e4e4f55458272c8641c89287.bindTooltip(
+                `<div>
+                     Gujarat: 8,083 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8febf3a4509988eba301bb883a783768 = L.circleMarker(
+                [18.11, 79.02],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.61258970127396, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_142d8bc619e2c2b16a4f941041fbbd8f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_54530a483ebf7c62b9d1c30645db26a8 = $(`<div id="html_54530a483ebf7c62b9d1c30645db26a8" style="width: 100.0%; height: 100.0%;"><b>Telangana</b><br>Deaths 2025: 7,687<br>Deaths 2024: 7,949<br>Accidents 2024: 25,986<br>Severity 2024: 30.6 deaths/100 accidents<br>NH blackspots: 1121<br>Black-spot corridors 2023-2025: 347</div>`)[0];
+                popup_142d8bc619e2c2b16a4f941041fbbd8f.setContent(html_54530a483ebf7c62b9d1c30645db26a8);
+            
+        
+
+        circle_marker_8febf3a4509988eba301bb883a783768.bindPopup(popup_142d8bc619e2c2b16a4f941041fbbd8f)
+        ;
+
+        
+    
+    
+            circle_marker_8febf3a4509988eba301bb883a783768.bindTooltip(
+                `<div>
+                     Telangana: 7,687 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f49b78f0525b1732f9d59b5aa87f0d5a = L.circleMarker(
+                [21.28, 81.87],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.94034911088432, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_cac2219f650cca3eddcf2d5b932b50e5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f4556c40a2fde8b27a9dc8dde8cfd9df = $(`<div id="html_f4556c40a2fde8b27a9dc8dde8cfd9df" style="width: 100.0%; height: 100.0%;"><b>Chhattisgarh</b><br>Deaths 2025: 6,996<br>Deaths 2024: 6,945<br>Accidents 2024: 14,857<br>Severity 2024: 46.7 deaths/100 accidents<br>NH blackspots: 257<br>Black-spot corridors 2023-2025: 99</div>`)[0];
+                popup_cac2219f650cca3eddcf2d5b932b50e5.setContent(html_f4556c40a2fde8b27a9dc8dde8cfd9df);
+            
+        
+
+        circle_marker_f49b78f0525b1732f9d59b5aa87f0d5a.bindPopup(popup_cac2219f650cca3eddcf2d5b932b50e5)
+        ;
+
+        
+    
+    
+            circle_marker_f49b78f0525b1732f9d59b5aa87f0d5a.bindTooltip(
+                `<div>
+                     Chhattisgarh: 6,996 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5d35d0ebd3df880ea4f60fa539627fd = L.circleMarker(
+                [22.99, 87.86],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.607595917966798, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_88775e1d0ae9b2bf5ea4bbd7706998d2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4fb818932071e7ad64c215b4bf850c65 = $(`<div id="html_4fb818932071e7ad64c215b4bf850c65" style="width: 100.0%; height: 100.0%;"><b>West Bengal</b><br>Deaths 2025: 6,666<br>Deaths 2024: 6,676<br>Accidents 2024: 13,702<br>Severity 2024: 48.7 deaths/100 accidents<br>NH blackspots: 1253<br>Black-spot corridors 2023-2025: 382</div>`)[0];
+                popup_88775e1d0ae9b2bf5ea4bbd7706998d2.setContent(html_4fb818932071e7ad64c215b4bf850c65);
+            
+        
+
+        circle_marker_e5d35d0ebd3df880ea4f60fa539627fd.bindPopup(popup_88775e1d0ae9b2bf5ea4bbd7706998d2)
+        ;
+
+        
+    
+    
+            circle_marker_e5d35d0ebd3df880ea4f60fa539627fd.bindTooltip(
+                `<div>
+                     West Bengal: 6,666 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a76933fbddf1839f158a5871c65c7c4 = L.circleMarker(
+                [20.95, 85.1],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18.41951315560044, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_f44ee4bc4923aff34fc64f9fd31b6cde = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ff541d405baaf81cf8045742be989fe8 = $(`<div id="html_ff541d405baaf81cf8045742be989fe8" style="width: 100.0%; height: 100.0%;"><b>Odisha</b><br>Deaths 2025: 6,483<br>Deaths 2024: 6,142<br>Accidents 2024: 12,375<br>Severity 2024: 49.6 deaths/100 accidents<br>NH blackspots: 568<br>Black-spot corridors 2023-2025: 194</div>`)[0];
+                popup_f44ee4bc4923aff34fc64f9fd31b6cde.setContent(html_ff541d405baaf81cf8045742be989fe8);
+            
+        
+
+        circle_marker_0a76933fbddf1839f158a5871c65c7c4.bindPopup(popup_f44ee4bc4923aff34fc64f9fd31b6cde)
+        ;
+
+        
+    
+    
+            circle_marker_0a76933fbddf1839f158a5871c65c7c4.bindTooltip(
+                `<div>
+                     Odisha: 6,483 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34bd680de2477468626cc5bdcb02ea89 = L.circleMarker(
+                [31.15, 75.34],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.704699910719626, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_99881763f2682211bb66c6be95bf43c1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3a898218930c2ba31f9bbfe8e7ce9dce = $(`<div id="html_3a898218930c2ba31f9bbfe8e7ce9dce" style="width: 100.0%; height: 100.0%;"><b>Punjab</b><br>Deaths 2025: 4,932<br>Deaths 2024: 4,759<br>Accidents 2024: 6,063<br>Severity 2024: 78.5 deaths/100 accidents<br>NH blackspots: 911<br>Black-spot corridors 2023-2025: 31</div>`)[0];
+                popup_99881763f2682211bb66c6be95bf43c1.setContent(html_3a898218930c2ba31f9bbfe8e7ce9dce);
+            
+        
+
+        circle_marker_34bd680de2477468626cc5bdcb02ea89.bindPopup(popup_99881763f2682211bb66c6be95bf43c1)
+        ;
+
+        
+    
+    
+            circle_marker_34bd680de2477468626cc5bdcb02ea89.bindTooltip(
+                `<div>
+                     Punjab: 4,932 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe063a72fe1e0462cd067d80e20f243a = L.circleMarker(
+                [29.06, 76.09],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.648795836671034, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_e9a750e25e52a9c0b086b6bc4010b243 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_271020f34c07ffebc6619ba22cfe04b7 = $(`<div id="html_271020f34c07ffebc6619ba22cfe04b7" style="width: 100.0%; height: 100.0%;"><b>Haryana</b><br>Deaths 2025: 4,885<br>Deaths 2024: 4,689<br>Accidents 2024: 9,806<br>Severity 2024: 47.8 deaths/100 accidents<br>NH blackspots: 144<br>Black-spot corridors 2023-2025: 210</div>`)[0];
+                popup_e9a750e25e52a9c0b086b6bc4010b243.setContent(html_271020f34c07ffebc6619ba22cfe04b7);
+            
+        
+
+        circle_marker_fe063a72fe1e0462cd067d80e20f243a.bindPopup(popup_e9a750e25e52a9c0b086b6bc4010b243)
+        ;
+
+        
+    
+    
+            circle_marker_fe063a72fe1e0462cd067d80e20f243a.bindTooltip(
+                `<div>
+                     Haryana: 4,885 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b159ab0b946f40310e5dd1486e7a6e1e = L.circleMarker(
+                [23.61, 85.28],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.221259584675273, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_bb44afa512ff72866dd31e29576abeda = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_de06ca18fdc0f25460788073f36ce88c = $(`<div id="html_de06ca18fdc0f25460788073f36ce88c" style="width: 100.0%; height: 100.0%;"><b>Jharkhand</b><br>Deaths 2025: 4,533<br>Deaths 2024: 4,114<br>Accidents 2024: 5,196<br>Severity 2024: 79.2 deaths/100 accidents<br>NH blackspots: 263<br>Black-spot corridors 2023-2025: 74</div>`)[0];
+                popup_bb44afa512ff72866dd31e29576abeda.setContent(html_de06ca18fdc0f25460788073f36ce88c);
+            
+        
+
+        circle_marker_b159ab0b946f40310e5dd1486e7a6e1e.bindPopup(popup_bb44afa512ff72866dd31e29576abeda)
+        ;
+
+        
+    
+    
+            circle_marker_b159ab0b946f40310e5dd1486e7a6e1e.bindTooltip(
+                `<div>
+                     Jharkhand: 4,533 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_032e6bccbc27c639de287adf0bd9cd2b = L.circleMarker(
+                [10.85, 76.27],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.236101688522725, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_2ddcf350a7eeed58af139520a6ebabc5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4789df6b5effbd549e546de3cd7ead4d = $(`<div id="html_4789df6b5effbd549e546de3cd7ead4d" style="width: 100.0%; height: 100.0%;"><b>Kerala</b><br>Deaths 2025: 3,772<br>Deaths 2024: 3,880<br>Accidents 2024: 48,834<br>Severity 2024: 7.9 deaths/100 accidents<br>NH blackspots: 692<br>Black-spot corridors 2023-2025: 386</div>`)[0];
+                popup_2ddcf350a7eeed58af139520a6ebabc5.setContent(html_4789df6b5effbd549e546de3cd7ead4d);
+            
+        
+
+        circle_marker_032e6bccbc27c639de287adf0bd9cd2b.bindPopup(popup_2ddcf350a7eeed58af139520a6ebabc5)
+        ;
+
+        
+    
+    
+            circle_marker_032e6bccbc27c639de287adf0bd9cd2b.bindTooltip(
+                `<div>
+                     Kerala: 3,772 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9f7fdaa9343633dc419d90c475ee7d2 = L.circleMarker(
+                [26.2, 92.94],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.947082207584517, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_1f948ce52e8b52b0e58f8029e18a8ef0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ab92e61f94989babb33a60e888bed397 = $(`<div id="html_ab92e61f94989babb33a60e888bed397" style="width: 100.0%; height: 100.0%;"><b>Assam</b><br>Deaths 2025: 3,562<br>Deaths 2024: 3,351<br>Accidents 2024: 7,848<br>Severity 2024: 42.7 deaths/100 accidents<br>NH blackspots: 236<br>Black-spot corridors 2023-2025: 331</div>`)[0];
+                popup_1f948ce52e8b52b0e58f8029e18a8ef0.setContent(html_ab92e61f94989babb33a60e888bed397);
+            
+        
+
+        circle_marker_a9f7fdaa9343633dc419d90c475ee7d2.bindPopup(popup_1f948ce52e8b52b0e58f8029e18a8ef0)
+        ;
+
+        
+    
+    
+            circle_marker_a9f7fdaa9343633dc419d90c475ee7d2.bindTooltip(
+                `<div>
+                     Assam: 3,562 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ed6d196071997e6a0af490cd9439207 = L.circleMarker(
+                [28.7, 77.1],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.701989754294367, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_0e6a5d547cc5bd505e808e238b88f588 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_39c3a8e02a14acf5af7557698bf687b6 = $(`<div id="html_39c3a8e02a14acf5af7557698bf687b6" style="width: 100.0%; height: 100.0%;"><b>Delhi</b><br>Deaths 2025: 1,617<br>Deaths 2024: 1,551<br>Accidents 2024: 5,657<br>Severity 2024: 27.4 deaths/100 accidents<br>NH blackspots: 132<br>Black-spot corridors 2023-2025: 23</div>`)[0];
+                popup_0e6a5d547cc5bd505e808e238b88f588.setContent(html_39c3a8e02a14acf5af7557698bf687b6);
+            
+        
+
+        circle_marker_4ed6d196071997e6a0af490cd9439207.bindPopup(popup_0e6a5d547cc5bd505e808e238b88f588)
+        ;
+
+        
+    
+    
+            circle_marker_4ed6d196071997e6a0af490cd9439207.bindTooltip(
+                `<div>
+                     Delhi: 1,617 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b2582274e17e39266ea005430665be3 = L.circleMarker(
+                [30.07, 79.02],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.403188359149109, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_4b6f4d4ca1490e6aba00ca834b7d96d3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ea2566051321c6c3726bc627f0dadfa7 = $(`<div id="html_ea2566051321c6c3726bc627f0dadfa7" style="width: 100.0%; height: 100.0%;"><b>Uttarakhand</b><br>Deaths 2025: 1,051<br>Deaths 2024: 1,090<br>Accidents 2024: 1,747<br>Severity 2024: 62.4 deaths/100 accidents<br>NH blackspots: 81<br>Black-spot corridors 2023-2025: 49</div>`)[0];
+                popup_4b6f4d4ca1490e6aba00ca834b7d96d3.setContent(html_ea2566051321c6c3726bc627f0dadfa7);
+            
+        
+
+        circle_marker_6b2582274e17e39266ea005430665be3.bindPopup(popup_4b6f4d4ca1490e6aba00ca834b7d96d3)
+        ;
+
+        
+    
+    
+            circle_marker_6b2582274e17e39266ea005430665be3.bindTooltip(
+                `<div>
+                     Uttarakhand: 1,051 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31171b78027e5ef19c5157ca0605cbc1 = L.circleMarker(
+                [33.78, 76.58],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.068968775248518, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_9a542943de7fadf5485b985b29d374f8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e99844dcee931d6840b4fb15677aa6b1 = $(`<div id="html_e99844dcee931d6840b4fb15677aa6b1" style="width: 100.0%; height: 100.0%;"><b>Jammu & Kashmir</b><br>Deaths 2025: 925<br>Deaths 2024: 831<br>Accidents 2024: 5,808<br>Severity 2024: 14.3 deaths/100 accidents<br>NH blackspots: 200<br>Black-spot corridors 2023-2025: 73</div>`)[0];
+                popup_9a542943de7fadf5485b985b29d374f8.setContent(html_e99844dcee931d6840b4fb15677aa6b1);
+            
+        
+
+        circle_marker_31171b78027e5ef19c5157ca0605cbc1.bindPopup(popup_9a542943de7fadf5485b985b29d374f8)
+        ;
+
+        
+    
+    
+            circle_marker_31171b78027e5ef19c5157ca0605cbc1.bindTooltip(
+                `<div>
+                     Jammu & Kashmir: 925 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d508eb7ca9e55f971e9b1f73a87845a4 = L.circleMarker(
+                [31.1, 77.17],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.6785562825394, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_4b4f45d0034e07d1add5f191af1b6620 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2b0a91edb763afccf9f3eba4cb393802 = $(`<div id="html_2b0a91edb763afccf9f3eba4cb393802" style="width: 100.0%; height: 100.0%;"><b>Himachal Pradesh</b><br>Deaths 2025: 788<br>Deaths 2024: 869<br>Accidents 2024: 2,156<br>Severity 2024: 40.3 deaths/100 accidents<br>NH blackspots: 226<br>Black-spot corridors 2023-2025: 11</div>`)[0];
+                popup_4b4f45d0034e07d1add5f191af1b6620.setContent(html_2b0a91edb763afccf9f3eba4cb393802);
+            
+        
+
+        circle_marker_d508eb7ca9e55f971e9b1f73a87845a4.bindPopup(popup_4b4f45d0034e07d1add5f191af1b6620)
+        ;
+
+        
+    
+    
+            circle_marker_d508eb7ca9e55f971e9b1f73a87845a4.bindTooltip(
+                `<div>
+                     Himachal Pradesh: 788 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51e472c233594ff15264bc04c3b11822 = L.circleMarker(
+                [15.3, 74.12],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.75378527364305, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_0e9df6d79c26c58c91f4d1bb4a21df93 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_97dc368013c3d8ce2beee01c87204f11 = $(`<div id="html_97dc368013c3d8ce2beee01c87204f11" style="width: 100.0%; height: 100.0%;"><b>Goa</b><br>Deaths 2025: 273<br>Deaths 2024: 286<br>Accidents 2024: 2,682<br>Severity 2024: 10.7 deaths/100 accidents<br>NH blackspots: 47<br>Black-spot corridors 2023-2025: 7</div>`)[0];
+                popup_0e9df6d79c26c58c91f4d1bb4a21df93.setContent(html_97dc368013c3d8ce2beee01c87204f11);
+            
+        
+
+        circle_marker_51e472c233594ff15264bc04c3b11822.bindPopup(popup_0e9df6d79c26c58c91f4d1bb4a21df93)
+        ;
+
+        
+    
+    
+            circle_marker_51e472c233594ff15264bc04c3b11822.bindTooltip(
+                `<div>
+                     Goa: 273 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7442f119ff312cdb594243f862d0efca = L.circleMarker(
+                [11.94, 79.81],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.571208103423585, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_cee2abdda6cb0c37bda74d91a7c6f365 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_08b62b5110b2730319e30674cb7ea70a = $(`<div id="html_08b62b5110b2730319e30674cb7ea70a" style="width: 100.0%; height: 100.0%;"><b>Puducherry</b><br>Deaths 2025: 238<br>Deaths 2024: 218<br>Accidents 2024: 1,431<br>Severity 2024: 15.2 deaths/100 accidents<br>NH blackspots: 69<br>Black-spot corridors 2023-2025: 3</div>`)[0];
+                popup_cee2abdda6cb0c37bda74d91a7c6f365.setContent(html_08b62b5110b2730319e30674cb7ea70a);
+            
+        
+
+        circle_marker_7442f119ff312cdb594243f862d0efca.bindPopup(popup_cee2abdda6cb0c37bda74d91a7c6f365)
+        ;
+
+        
+    
+    
+            circle_marker_7442f119ff312cdb594243f862d0efca.bindTooltip(
+                `<div>
+                     Puducherry: 238 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ed6d04c14c762ca1460decb83f13d86 = L.circleMarker(
+                [25.47, 91.37],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3979157616563604, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_33172e570c4d8457095dd23d6a79292e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7ead9ed60dd60b94eed8825e5017031d = $(`<div id="html_7ead9ed60dd60b94eed8825e5017031d" style="width: 100.0%; height: 100.0%;"><b>Meghalaya</b><br>Deaths 2025: 207<br>Deaths 2024: 197<br>Accidents 2024: 269<br>Severity 2024: 73.2 deaths/100 accidents<br>NH blackspots: 55<br>Black-spot corridors 2023-2025: 3</div>`)[0];
+                popup_33172e570c4d8457095dd23d6a79292e.setContent(html_7ead9ed60dd60b94eed8825e5017031d);
+            
+        
+
+        circle_marker_6ed6d04c14c762ca1460decb83f13d86.bindPopup(popup_33172e570c4d8457095dd23d6a79292e)
+        ;
+
+        
+    
+    
+            circle_marker_6ed6d04c14c762ca1460decb83f13d86.bindTooltip(
+                `<div>
+                     Meghalaya: 207 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae2a215344b9965d759a08afde6fd5b2 = L.circleMarker(
+                [23.94, 91.99],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.3392781412697, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_983ef77c449ff008dce3f889be124df9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_71051e139f1c4370c5f5696f92327521 = $(`<div id="html_71051e139f1c4370c5f5696f92327521" style="width: 100.0%; height: 100.0%;"><b>Tripura</b><br>Deaths 2025: 197<br>Deaths 2024: 226<br>Accidents 2024: 578<br>Severity 2024: 39.1 deaths/100 accidents<br>NH blackspots: 22<br>Black-spot corridors 2023-2025: 7</div>`)[0];
+                popup_983ef77c449ff008dce3f889be124df9.setContent(html_71051e139f1c4370c5f5696f92327521);
+            
+        
+
+        circle_marker_ae2a215344b9965d759a08afde6fd5b2.bindPopup(popup_983ef77c449ff008dce3f889be124df9)
+        ;
+
+        
+    
+    
+            circle_marker_ae2a215344b9965d759a08afde6fd5b2.bindTooltip(
+                `<div>
+                     Tripura: 197 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_67cc7a858f69650aefa2b21c2ff05907 = L.circleMarker(
+                [28.22, 94.73],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.242270674512286, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_80ba11a31b09fb3c260ce363e789b455 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ce2b859e13b88619631306cc0fce279a = $(`<div id="html_ce2b859e13b88619631306cc0fce279a" style="width: 100.0%; height: 100.0%;"><b>Arunachal Pradesh</b><br>Deaths 2025: 181<br>Deaths 2024: 168<br>Accidents 2024: 277<br>Severity 2024: 60.6 deaths/100 accidents<br>NH blackspots: 9<br>Black-spot corridors 2023-2025: 1</div>`)[0];
+                popup_80ba11a31b09fb3c260ce363e789b455.setContent(html_ce2b859e13b88619631306cc0fce279a);
+            
+        
+
+        circle_marker_67cc7a858f69650aefa2b21c2ff05907.bindPopup(popup_80ba11a31b09fb3c260ce363e789b455)
+        ;
+
+        
+    
+    
+            circle_marker_67cc7a858f69650aefa2b21c2ff05907.bindTooltip(
+                `<div>
+                     Arunachal Pradesh: 181 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb25d626f60464eee8fe7191a22c72d9 = L.circleMarker(
+                [20.43, 72.92],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.732050807568878, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_8fdfb39c0108954c16c162c0ca30a1be = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b1dd0db1aa6660ec39ef3b5af2ded8e1 = $(`<div id="html_b1dd0db1aa6660ec39ef3b5af2ded8e1" style="width: 100.0%; height: 100.0%;"><b>Dadra & Nagar Haveli and Daman & Diu</b><br>Deaths 2025: 108<br>Deaths 2024: 95<br>Accidents 2024: 152<br>Severity 2024: 62.5 deaths/100 accidents<br>NH blackspots: 1<br>Black-spot corridors 2023-2025: n/a</div>`)[0];
+                popup_8fdfb39c0108954c16c162c0ca30a1be.setContent(html_b1dd0db1aa6660ec39ef3b5af2ded8e1);
+            
+        
+
+        circle_marker_fb25d626f60464eee8fe7191a22c72d9.bindPopup(popup_8fdfb39c0108954c16c162c0ca30a1be)
+        ;
+
+        
+    
+    
+            circle_marker_fb25d626f60464eee8fe7191a22c72d9.bindTooltip(
+                `<div>
+                     Dadra & Nagar Haveli and Daman & Diu: 108 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fe69ff121d4115fa7fd62e85434e98e = L.circleMarker(
+                [24.66, 93.91],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6244657241348275, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_3a17eb1b0f6c9315fa0c2712163cf816 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_276d452998866023caf1cc3294e339c3 = $(`<div id="html_276d452998866023caf1cc3294e339c3" style="width: 100.0%; height: 100.0%;"><b>Manipur</b><br>Deaths 2025: 95<br>Deaths 2024: 72<br>Accidents 2024: 299<br>Severity 2024: 24.1 deaths/100 accidents<br>NH blackspots: 27<br>Black-spot corridors 2023-2025: 17</div>`)[0];
+                popup_3a17eb1b0f6c9315fa0c2712163cf816.setContent(html_276d452998866023caf1cc3294e339c3);
+            
+        
+
+        circle_marker_3fe69ff121d4115fa7fd62e85434e98e.bindPopup(popup_3a17eb1b0f6c9315fa0c2712163cf816)
+        ;
+
+        
+    
+    
+            circle_marker_3fe69ff121d4115fa7fd62e85434e98e.bindTooltip(
+                `<div>
+                     Manipur: 95 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd85d5917b521bca9f9de365711601b9 = L.circleMarker(
+                [23.16, 92.94],
+                {"bubblingMouseEvents": true, "color": "#dc2626", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#dc2626", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.6244657241348275, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_1b2fc178943ff1d19df3d19375ff0a76 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cc05fe66596467ae6b71a6be81fe0933 = $(`<div id="html_cc05fe66596467ae6b71a6be81fe0933" style="width: 100.0%; height: 100.0%;"><b>Mizoram</b><br>Deaths 2025: 95<br>Deaths 2024: 110<br>Accidents 2024: 118<br>Severity 2024: 93.2 deaths/100 accidents<br>NH blackspots: 2<br>Black-spot corridors 2023-2025: n/a</div>`)[0];
+                popup_1b2fc178943ff1d19df3d19375ff0a76.setContent(html_cc05fe66596467ae6b71a6be81fe0933);
+            
+        
+
+        circle_marker_fd85d5917b521bca9f9de365711601b9.bindPopup(popup_1b2fc178943ff1d19df3d19375ff0a76)
+        ;
+
+        
+    
+    
+            circle_marker_fd85d5917b521bca9f9de365711601b9.bindTooltip(
+                `<div>
+                     Mizoram: 95 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ae0948f98ef286941d2c688759abf38 = L.circleMarker(
+                [30.73, 76.78],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.545603082582617, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_2a0d4feba9d9d4d559d6001d23e719b7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b99f0d1d98eb3846d7dfd81bf26ac506 = $(`<div id="html_b99f0d1d98eb3846d7dfd81bf26ac506" style="width: 100.0%; height: 100.0%;"><b>Chandigarh</b><br>Deaths 2025: 86<br>Deaths 2024: 75<br>Accidents 2024: 169<br>Severity 2024: 44.4 deaths/100 accidents<br>NH blackspots: 7<br>Black-spot corridors 2023-2025: n/a</div>`)[0];
+                popup_2a0d4feba9d9d4d559d6001d23e719b7.setContent(html_b99f0d1d98eb3846d7dfd81bf26ac506);
+            
+        
+
+        circle_marker_6ae0948f98ef286941d2c688759abf38.bindPopup(popup_2a0d4feba9d9d4d559d6001d23e719b7)
+        ;
+
+        
+    
+    
+            circle_marker_6ae0948f98ef286941d2c688759abf38.bindTooltip(
+                `<div>
+                     Chandigarh: 86 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0cc6b27adf975bad5455654e79968e48 = L.circleMarker(
+                [27.53, 88.51],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.384437310486346, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_70666ccddc778b064d1e70391eb3fc4c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4146e69ed75c02b5530c14f762f72932 = $(`<div id="html_4146e69ed75c02b5530c14f762f72932" style="width: 100.0%; height: 100.0%;"><b>Sikkim</b><br>Deaths 2025: 69<br>Deaths 2024: 67<br>Accidents 2024: 149<br>Severity 2024: 45.0 deaths/100 accidents<br>NH blackspots: 19<br>Black-spot corridors 2023-2025: 2</div>`)[0];
+                popup_70666ccddc778b064d1e70391eb3fc4c.setContent(html_4146e69ed75c02b5530c14f762f72932);
+            
+        
+
+        circle_marker_0cc6b27adf975bad5455654e79968e48.bindPopup(popup_70666ccddc778b064d1e70391eb3fc4c)
+        ;
+
+        
+    
+    
+            circle_marker_0cc6b27adf975bad5455654e79968e48.bindTooltip(
+                `<div>
+                     Sikkim: 69 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14f5674b4703a620f679bf06d223d9c3 = L.circleMarker(
+                [34.15, 77.58],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.333333333333333, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_ae0f125edc25b882be839a2e385fbf03 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_df0d11f3de0738f434e0384e9973d62d = $(`<div id="html_df0d11f3de0738f434e0384e9973d62d" style="width: 100.0%; height: 100.0%;"><b>Ladakh</b><br>Deaths 2025: 64<br>Deaths 2024: 61<br>Accidents 2024: 264<br>Severity 2024: 23.1 deaths/100 accidents<br>NH blackspots: n/a<br>Black-spot corridors 2023-2025: 1</div>`)[0];
+                popup_ae0f125edc25b882be839a2e385fbf03.setContent(html_df0d11f3de0738f434e0384e9973d62d);
+            
+        
+
+        circle_marker_14f5674b4703a620f679bf06d223d9c3.bindPopup(popup_ae0f125edc25b882be839a2e385fbf03)
+        ;
+
+        
+    
+    
+            circle_marker_14f5674b4703a620f679bf06d223d9c3.bindTooltip(
+                `<div>
+                     Ladakh: 64 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c2457d003bc2f3f3358e2498515f982 = L.circleMarker(
+                [26.16, 94.56],
+                {"bubblingMouseEvents": true, "color": "#f59e0b", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f59e0b", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.236033081182611, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_bc3d5b3a7cc6d64d5e5675bbabd9512b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_de3fcc88afa6c6431240c34f3be11e19 = $(`<div id="html_de3fcc88afa6c6431240c34f3be11e19" style="width: 100.0%; height: 100.0%;"><b>Nagaland</b><br>Deaths 2025: 55<br>Deaths 2024: 62<br>Accidents 2024: 129<br>Severity 2024: 48.1 deaths/100 accidents<br>NH blackspots: 40<br>Black-spot corridors 2023-2025: 4</div>`)[0];
+                popup_bc3d5b3a7cc6d64d5e5675bbabd9512b.setContent(html_de3fcc88afa6c6431240c34f3be11e19);
+            
+        
+
+        circle_marker_8c2457d003bc2f3f3358e2498515f982.bindPopup(popup_bc3d5b3a7cc6d64d5e5675bbabd9512b)
+        ;
+
+        
+    
+    
+            circle_marker_8c2457d003bc2f3f3358e2498515f982.bindTooltip(
+                `<div>
+                     Nagaland: 55 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b569f5a80d738d02e55137cf083f9720 = L.circleMarker(
+                [11.74, 92.66],
+                {"bubblingMouseEvents": true, "color": "#16a34a", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#16a34a", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.763762615825973, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_ab65d3772b5665ec84c77e21006f4786 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3eca9a6ddf6a6077225364f66fa456d5 = $(`<div id="html_3eca9a6ddf6a6077225364f66fa456d5" style="width: 100.0%; height: 100.0%;"><b>Andaman & Nicobar Islands</b><br>Deaths 2025: 21<br>Deaths 2024: 29<br>Accidents 2024: 135<br>Severity 2024: 21.5 deaths/100 accidents<br>NH blackspots: 4<br>Black-spot corridors 2023-2025: n/a</div>`)[0];
+                popup_ab65d3772b5665ec84c77e21006f4786.setContent(html_3eca9a6ddf6a6077225364f66fa456d5);
+            
+        
+
+        circle_marker_b569f5a80d738d02e55137cf083f9720.bindPopup(popup_ab65d3772b5665ec84c77e21006f4786)
+        ;
+
+        
+    
+    
+            circle_marker_b569f5a80d738d02e55137cf083f9720.bindTooltip(
+                `<div>
+                     Andaman & Nicobar Islands: 21 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be0b23e509e33bb43b5bedd3aa2d9932 = L.circleMarker(
+                [10.57, 72.64],
+                {"bubblingMouseEvents": true, "color": "#94a3b8", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#94a3b8", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.166666666666667, "stroke": true, "weight": 3}
+            ).addTo(map_8e12d64f1ebbae8b641ffc8da4bfc610);
+        
+    
+        var popup_937194e954f5c923d66ba5bcc51018ae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_991d3cea6e2c6be2e85f2842c76abf08 = $(`<div id="html_991d3cea6e2c6be2e85f2842c76abf08" style="width: 100.0%; height: 100.0%;"><b>Lakshadweep</b><br>Deaths 2025: 1<br>Deaths 2024: 0<br>Accidents 2024: 0<br>Severity 2024: nan deaths/100 accidents<br>NH blackspots: n/a<br>Black-spot corridors 2023-2025: n/a</div>`)[0];
+                popup_937194e954f5c923d66ba5bcc51018ae.setContent(html_991d3cea6e2c6be2e85f2842c76abf08);
+            
+        
+
+        circle_marker_be0b23e509e33bb43b5bedd3aa2d9932.bindPopup(popup_937194e954f5c923d66ba5bcc51018ae)
+        ;
+
+        
+    
+    
+            circle_marker_be0b23e509e33bb43b5bedd3aa2d9932.bindTooltip(
+                `<div>
+                     Lakshadweep: 1 deaths (2025)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

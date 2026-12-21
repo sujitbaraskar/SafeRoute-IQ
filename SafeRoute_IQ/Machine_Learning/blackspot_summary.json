@@ -1,0 +1,15 @@
+{
+  "official_criteria": "500m stretch; 5+ fatal/grievous accidents OR 10+ fatalities in previous 3 calendar years",
+  "official_nh_blackspots_total": 13795,
+  "official_corridors_2023_2025_total": 6358,
+  "maharashtra_blackspots": 642,
+  "demo_rule_application": {
+    "data_type": "Synthetic demonstration",
+    "clusters_evaluated": 21,
+    "qualifying_under_rule": 10,
+    "emerging_high_risk": 0,
+    "below_threshold": 1,
+    "investigate": 10
+  },
+  "warning": "Demo candidates are NOT real blackspots. Official confirmation needs real location data and authority verification."
+}

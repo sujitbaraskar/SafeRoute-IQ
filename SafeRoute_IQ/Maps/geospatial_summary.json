@@ -1,0 +1,43 @@
+{
+  "label": "DEMO (synthetic data — not real accidents)",
+  "points": 1500,
+  "clusters_found": 11,
+  "noise_points": 641,
+  "largest_clusters": [
+    {
+      "cluster": 9,
+      "accidents": 96,
+      "deaths": 33,
+      "centre_lat": 18.51876,
+      "centre_lon": 73.85658
+    },
+    {
+      "cluster": 5,
+      "accidents": 94,
+      "deaths": 38,
+      "centre_lat": 12.97013,
+      "centre_lon": 77.59287
+    },
+    {
+      "cluster": 0,
+      "accidents": 93,
+      "deaths": 30,
+      "centre_lat": 19.07623,
+      "centre_lon": 72.87913
+    },
+    {
+      "cluster": 4,
+      "accidents": 89,
+      "deaths": 26,
+      "centre_lat": 21.14627,
+      "centre_lon": 79.08944
+    },
+    {
+      "cluster": 6,
+      "accidents": 89,
+      "deaths": 25,
+      "centre_lat": 23.02316,
+      "centre_lon": 72.56956
+    }
+  ]
+}

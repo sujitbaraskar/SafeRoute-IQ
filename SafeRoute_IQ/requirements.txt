@@ -1,0 +1,10 @@
+pandas
+numpy
+matplotlib
+plotly
+geopandas
+folium
+scikit-learn
+jupyter
+mysql-connector-python
+openpyxl

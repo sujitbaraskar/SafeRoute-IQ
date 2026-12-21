@@ -1,0 +1,101 @@
+{
+  "data_type": "Synthetic demonstration data",
+  "split": "Temporal: train 2024 (1751 locations), test 2025 (1768 locations)",
+  "warning": "Demo metrics measure the pipeline, not real-world performance.",
+  "models": [
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.6295,
+      "precision_macro": 0.6067,
+      "recall_macro": 0.5956,
+      "f1_macro": 0.5923,
+      "roc_auc_ovr_macro": 0.7454,
+      "confusion_matrix_labels": [
+        "High Risk",
+        "Low Risk",
+        "Medium Risk"
+      ],
+      "confusion_matrix": [
+        [
+          111,
+          5,
+          60
+        ],
+        [
+          8,
+          797,
+          151
+        ],
+        [
+          51,
+          380,
+          205
+        ]
+      ],
+      "per_class": {
+        "High Risk": {
+          "precision": 0.6529,
+          "recall": 0.6307,
+          "f1-score": 0.6416
+        },
+        "Low Risk": {
+          "precision": 0.6743,
+          "recall": 0.8337,
+          "f1-score": 0.7456
+        },
+        "Medium Risk": {
+          "precision": 0.4928,
+          "recall": 0.3223,
+          "f1-score": 0.3897
+        }
+      }
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.6369,
+      "precision_macro": 0.6497,
+      "recall_macro": 0.6407,
+      "f1_macro": 0.6436,
+      "roc_auc_ovr_macro": 0.7958,
+      "confusion_matrix_labels": [
+        "High Risk",
+        "Low Risk",
+        "Medium Risk"
+      ],
+      "confusion_matrix": [
+        [
+          130,
+          1,
+          45
+        ],
+        [
+          0,
+          727,
+          229
+        ],
+        [
+          40,
+          327,
+          269
+        ]
+      ],
+      "per_class": {
+        "High Risk": {
+          "precision": 0.7647,
+          "recall": 0.7386,
+          "f1-score": 0.7514
+        },
+        "Low Risk": {
+          "precision": 0.6891,
+          "recall": 0.7605,
+          "f1-score": 0.723
+        },
+        "Medium Risk": {
+          "precision": 0.4954,
+          "recall": 0.423,
+          "f1-score": 0.4563
+        }
+      }
+    }
+  ]
+}

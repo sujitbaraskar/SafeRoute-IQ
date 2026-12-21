@@ -1,0 +1,55 @@
+{
+  "accidents_2024": {
+    "rows_in": 36,
+    "duplicate_states_removed": 0,
+    "missing_values": {},
+    "rows_out": 36
+  },
+  "deaths": {
+    "rows_in": 36,
+    "duplicate_states_removed": 0,
+    "missing_values": {},
+    "rows_out": 36
+  },
+  "provisional_2025": {
+    "rows_in": 36,
+    "duplicate_states_removed": 0,
+    "missing_values": {},
+    "rows_out": 36
+  },
+  "blackspots": {
+    "rows_in": 34,
+    "duplicate_states_removed": 0,
+    "missing_values": {},
+    "rows_out": 34
+  },
+  "corridors": {
+    "rows_in": 31,
+    "duplicate_states_removed": 0,
+    "missing_values": {},
+    "rows_out": 31
+  },
+  "deaths_2024_crosscheck_mismatches": [],
+  "severity_outliers": [
+    {
+      "State_UT": "Mizoram",
+      "Deaths_Per_100_Accidents_2024": 93.2
+    }
+  ],
+  "severity_iqr_bounds": [
+    -8.1,
+    86.5
+  ],
+  "validation": {
+    "accidents_2024_sum": 487707,
+    "accidents_2024_published": 487707,
+    "deaths_2024_sum": 177175,
+    "deaths_2024_published": 177175,
+    "deaths_2025_sum": 184769,
+    "deaths_2025_published": 184769,
+    "blackspots_sum": 13795,
+    "corridors_sum": 6358,
+    "accidents_2025_known_states": 8,
+    "states_in_master": 36
+  }
+}

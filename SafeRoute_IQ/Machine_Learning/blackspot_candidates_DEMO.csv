@@ -1,0 +1,22 @@
+Cluster_ID,City,Centre_Lat,Centre_Lon,Accidents,Serious_Accidents,Deaths,Injuries,Status,Data_Type
+10,Pune,18.519,73.85728,101,39,33,128,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+5,Bengaluru,12.97007,77.59275,98,42,39,122,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+0,Mumbai,19.07611,72.87895,94,37,31,127,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+1,Kolkata,22.57221,88.36383,91,39,30,145,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+4,Nagpur,21.14589,79.08929,91,37,27,125,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+6,Ahmedabad,23.02329,72.56967,90,35,25,130,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+8,Hyderabad,17.38455,78.48712,85,32,32,114,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+2,Chennai,13.08305,80.27104,84,36,31,116,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+7,Delhi,28.61479,77.20846,80,34,30,114,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+3,Lucknow,26.84691,80.94829,79,26,21,106,Qualifies under official rule (Synthetic demonstration data — verification required),Synthetic demonstration
+13,Ahmedabad,23.00331,72.57065,5,3,3,10,Hotspot cluster below official threshold,Synthetic demonstration
+11,Hyderabad,17.37569,78.47134,3,2,1,3,Requires further investigation,Synthetic demonstration
+9,Pune,18.50764,73.84807,3,2,2,3,Requires further investigation,Synthetic demonstration
+12,Lucknow,26.85224,80.93195,3,1,0,7,Requires further investigation,Synthetic demonstration
+14,Delhi,28.63301,77.20355,3,1,0,4,Requires further investigation,Synthetic demonstration
+15,Bengaluru,12.98121,77.61084,3,2,2,3,Requires further investigation,Synthetic demonstration
+16,Mumbai,19.09515,72.86988,3,0,0,3,Requires further investigation,Synthetic demonstration
+17,Nagpur,21.1216,79.08084,3,1,0,7,Requires further investigation,Synthetic demonstration
+18,Pune,18.54252,73.84948,3,1,1,2,Requires further investigation,Synthetic demonstration
+19,Pune,18.54686,73.86602,3,1,0,5,Requires further investigation,Synthetic demonstration
+20,Ahmedabad,22.99879,72.53398,3,1,1,2,Requires further investigation,Synthetic demonstration

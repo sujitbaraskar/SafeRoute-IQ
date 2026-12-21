@@ -1,0 +1,43 @@
+// SafeRoute IQ — DAX measures
+// Paste each measure into Power BI Desktop (Modeling > New measure).
+// Tables come from SafeRoute_PowerBI_Data.xlsx.
+
+Total Accidents 2024 = SUM(State_Master[Accidents_2024])
+
+Total Deaths 2024 = SUM(State_Master[Persons_Killed_2024])
+
+Total Deaths 2025 = SUM(State_Master[Persons_Killed_2025])
+
+India Accidents 2024 = LOOKUPVALUE(National_2024_2025[Accidents], National_2024_2025[Year], 2024)
+
+India Accidents 2025 = LOOKUPVALUE(National_2024_2025[Accidents], National_2024_2025[Year], 2025)
+
+India Deaths 2025 = LOOKUPVALUE(National_2024_2025[Persons_Killed], National_2024_2025[Year], 2025)
+
+India Injured 2025 = LOOKUPVALUE(National_2024_2025[Persons_Injured], National_2024_2025[Year], 2025)
+
+Deaths Growth % =
+DIVIDE([Total Deaths 2025] - [Total Deaths 2024], [Total Deaths 2024]) * 100
+
+Accidents Growth % =
+DIVIDE([India Accidents 2025] - [India Accidents 2024], [India Accidents 2024]) * 100
+
+Severity 2024 =
+DIVIDE([Total Deaths 2024], [Total Accidents 2024]) * 100
+
+Total Blackspots = SUM(State_Master[Blackspots_on_National_Highways])
+
+Total Corridors = SUM(State_Master[Black_Spot_Corridors_2023_2025])
+
+Maharashtra Deaths 2025 =
+CALCULATE([Total Deaths 2025], State_Master[State_UT] = "Maharashtra")
+
+Maharashtra Accidents 2025 =
+CALCULATE(SUM(State_Master[Accidents_2025]), State_Master[State_UT] = "Maharashtra")
+
+Maharashtra Blackspots =
+CALCULATE([Total Blackspots], State_Master[State_UT] = "Maharashtra")
+
+High Risk Locations (DEMO) =
+CALCULATE(COUNTROWS(Risk_Predictions_DEMO),
+          Risk_Predictions_DEMO[Predicted_Risk] = "High Risk")

@@ -1,0 +1,294 @@
+{
+  "national": {
+    "2024": {
+      "accidents": 487707,
+      "deaths": 177175,
+      "injured": 471441,
+      "severity": 36.3,
+      "deaths_per_day": 485
+    },
+    "2025": {
+      "accidents": 503945,
+      "deaths": 184769,
+      "injured": 494321,
+      "severity": 36.7,
+      "deaths_per_day": 506
+    }
+  },
+  "national_change_pct": {
+    "accidents": 3.3,
+    "deaths": 4.3,
+    "injured": 4.9
+  },
+  "top10_accidents_2024": [
+    {
+      "State_UT": "Tamil Nadu",
+      "Accidents_2024": 67526
+    },
+    {
+      "State_UT": "Madhya Pradesh",
+      "Accidents_2024": 56669
+    },
+    {
+      "State_UT": "Kerala",
+      "Accidents_2024": 48834
+    },
+    {
+      "State_UT": "Uttar Pradesh",
+      "Accidents_2024": 46052
+    },
+    {
+      "State_UT": "Karnataka",
+      "Accidents_2024": 43062
+    },
+    {
+      "State_UT": "Maharashtra",
+      "Accidents_2024": 36118
+    },
+    {
+      "State_UT": "Telangana",
+      "Accidents_2024": 25986
+    },
+    {
+      "State_UT": "Rajasthan",
+      "Accidents_2024": 24838
+    },
+    {
+      "State_UT": "Andhra Pradesh",
+      "Accidents_2024": 19557
+    },
+    {
+      "State_UT": "Gujarat",
+      "Accidents_2024": 15588
+    }
+  ],
+  "top10_deaths_2025": [
+    {
+      "State_UT": "Uttar Pradesh",
+      "Persons_Killed_2025": 27205
+    },
+    {
+      "State_UT": "Tamil Nadu",
+      "Persons_Killed_2025": 18503
+    },
+    {
+      "State_UT": "Maharashtra",
+      "Persons_Killed_2025": 16030
+    },
+    {
+      "State_UT": "Madhya Pradesh",
+      "Persons_Killed_2025": 15976
+    },
+    {
+      "State_UT": "Karnataka",
+      "Persons_Killed_2025": 12343
+    },
+    {
+      "State_UT": "Rajasthan",
+      "Persons_Killed_2025": 12069
+    },
+    {
+      "State_UT": "Bihar",
+      "Persons_Killed_2025": 10349
+    },
+    {
+      "State_UT": "Andhra Pradesh",
+      "Persons_Killed_2025": 8624
+    },
+    {
+      "State_UT": "Gujarat",
+      "Persons_Killed_2025": 8083
+    },
+    {
+      "State_UT": "Telangana",
+      "Persons_Killed_2025": 7687
+    }
+  ],
+  "deaths_change_extremes": [
+    {
+      "State_UT": "Telangana",
+      "Deaths_Change_2024_2025": -262,
+      "Deaths_Change_Pct": -3.3
+    },
+    {
+      "State_UT": "Haryana",
+      "Deaths_Change_2024_2025": 196,
+      "Deaths_Change_Pct": 4.2
+    },
+    {
+      "State_UT": "Assam",
+      "Deaths_Change_2024_2025": 211,
+      "Deaths_Change_Pct": 6.3
+    },
+    {
+      "State_UT": "Andhra Pradesh",
+      "Deaths_Change_2024_2025": 278,
+      "Deaths_Change_Pct": 3.3
+    },
+    {
+      "State_UT": "Rajasthan",
+      "Deaths_Change_2024_2025": 279,
+      "Deaths_Change_Pct": 2.4
+    },
+    {
+      "State_UT": "Maharashtra",
+      "Deaths_Change_2024_2025": 315,
+      "Deaths_Change_Pct": 2.0
+    },
+    {
+      "State_UT": "Odisha",
+      "Deaths_Change_2024_2025": 341,
+      "Deaths_Change_Pct": 5.6
+    },
+    {
+      "State_UT": "Gujarat",
+      "Deaths_Change_2024_2025": 366,
+      "Deaths_Change_Pct": 4.7
+    },
+    {
+      "State_UT": "Jharkhand",
+      "Deaths_Change_2024_2025": 419,
+      "Deaths_Change_Pct": 10.2
+    },
+    {
+      "State_UT": "Bihar",
+      "Deaths_Change_2024_2025": 1002,
+      "Deaths_Change_Pct": 10.7
+    },
+    {
+      "State_UT": "Madhya Pradesh",
+      "Deaths_Change_2024_2025": 1185,
+      "Deaths_Change_Pct": 8.0
+    },
+    {
+      "State_UT": "Uttar Pradesh",
+      "Deaths_Change_2024_2025": 3087,
+      "Deaths_Change_Pct": 12.8
+    }
+  ],
+  "highest_severity_2024_min1000": [
+    {
+      "State_UT": "Bihar",
+      "Deaths_Per_100_Accidents_2024": 80.5
+    },
+    {
+      "State_UT": "Jharkhand",
+      "Deaths_Per_100_Accidents_2024": 79.2
+    },
+    {
+      "State_UT": "Punjab",
+      "Deaths_Per_100_Accidents_2024": 78.5
+    },
+    {
+      "State_UT": "Uttarakhand",
+      "Deaths_Per_100_Accidents_2024": 62.4
+    },
+    {
+      "State_UT": "Uttar Pradesh",
+      "Deaths_Per_100_Accidents_2024": 52.4
+    },
+    {
+      "State_UT": "Odisha",
+      "Deaths_Per_100_Accidents_2024": 49.6
+    },
+    {
+      "State_UT": "Gujarat",
+      "Deaths_Per_100_Accidents_2024": 49.5
+    },
+    {
+      "State_UT": "West Bengal",
+      "Deaths_Per_100_Accidents_2024": 48.7
+    },
+    {
+      "State_UT": "Haryana",
+      "Deaths_Per_100_Accidents_2024": 47.8
+    },
+    {
+      "State_UT": "Rajasthan",
+      "Deaths_Per_100_Accidents_2024": 47.5
+    }
+  ],
+  "lowest_severity_2024_min1000": [
+    {
+      "State_UT": "Kerala",
+      "Deaths_Per_100_Accidents_2024": 7.9
+    },
+    {
+      "State_UT": "Goa",
+      "Deaths_Per_100_Accidents_2024": 10.7
+    },
+    {
+      "State_UT": "Jammu & Kashmir",
+      "Deaths_Per_100_Accidents_2024": 14.3
+    },
+    {
+      "State_UT": "Puducherry",
+      "Deaths_Per_100_Accidents_2024": 15.2
+    },
+    {
+      "State_UT": "Madhya Pradesh",
+      "Deaths_Per_100_Accidents_2024": 26.1
+    }
+  ],
+  "top10_blackspots": [
+    {
+      "State_UT": "West Bengal",
+      "Blackspots_on_National_Highways": 1253.0
+    },
+    {
+      "State_UT": "Karnataka",
+      "Blackspots_on_National_Highways": 1217.0
+    },
+    {
+      "State_UT": "Andhra Pradesh",
+      "Blackspots_on_National_Highways": 1202.0
+    },
+    {
+      "State_UT": "Telangana",
+      "Blackspots_on_National_Highways": 1121.0
+    },
+    {
+      "State_UT": "Tamil Nadu",
+      "Blackspots_on_National_Highways": 1011.0
+    },
+    {
+      "State_UT": "Uttar Pradesh",
+      "Blackspots_on_National_Highways": 981.0
+    },
+    {
+      "State_UT": "Rajasthan",
+      "Blackspots_on_National_Highways": 954.0
+    },
+    {
+      "State_UT": "Punjab",
+      "Blackspots_on_National_Highways": 911.0
+    },
+    {
+      "State_UT": "Kerala",
+      "Blackspots_on_National_Highways": 692.0
+    },
+    {
+      "State_UT": "Madhya Pradesh",
+      "Blackspots_on_National_Highways": 674.0
+    }
+  ],
+  "maharashtra": {
+    "accidents_2024": 36118,
+    "accidents_2025": 36766,
+    "deaths_2024": 15715,
+    "deaths_2025": 16030,
+    "severity_2024": 43.5,
+    "severity_2025": 43.6,
+    "blackspots_nh": 642,
+    "blackspot_corridors_2023_2025": 477,
+    "rank_accidents_2024": 6,
+    "rank_deaths_2025": 3,
+    "share_india_deaths_2025_pct": 8.68
+  },
+  "concentration": {
+    "top5_states_share_accidents_2024_pct": 53.8,
+    "top5_states_share_deaths_2025_pct": 48.7,
+    "states_with_deaths_rising": 25,
+    "states_with_deaths_falling": 11
+  }
+}
